@@ -1,0 +1,78 @@
+{% extends 'user_base.html' %}
+
+{% block title %}
+    Quiz Summary
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Quiz Summary</h2>
+
+    <div class="d-flex justify-content-around mt-5">
+        <!-- Subject-wise Quiz Attendance -->
+        <div>
+            <h4 class="text-center">Subject-wise Quiz Attendance</h4>
+            <canvas id="subjectChart" width="80" height="40"></canvas>
+        </div>
+
+        <!-- Month-wise Quiz Attendance -->
+        <div>
+            <h4 class="text-center">Month-wise Quiz Attendance</h4>
+            <canvas id="monthChart" width="80" height="40"></canvas>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Subject-wise Quiz Attendance Data
+    const subjectData = {{ subject_data|tojson }};
+    const subjectLabels = subjectData.map(data => data.subject);
+    const subjectCounts = subjectData.map(data => data.quiz_count);
+
+    const subjectCtx = document.getElementById('subjectChart').getContext('2d');
+    new Chart(subjectCtx, {
+        type: 'pie',
+        data: {
+            labels: subjectLabels,
+            datasets: [{
+                label: 'Quizzes',
+                data: subjectCounts,
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'],
+                hoverOffset: 4
+            }]
+        }
+    });
+
+    // Month-wise Quiz Attendance Data
+    const monthData = {{ month_data|tojson }};
+    const monthLabels = monthData.map(data => data.month);
+    const monthCounts = monthData.map(data => data.quiz_count);
+
+    const monthCtx = document.getElementById('monthChart').getContext('2d');
+    new Chart(monthCtx, {
+        type: 'bar',
+        data: {
+            labels: monthLabels,
+            datasets: [{
+                label: 'Quizzes',
+                data: monthCounts,
+                backgroundColor: '#36A2EB',
+                borderColor: '#36A2EB',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+    View Question
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Question Details</h2>
+    <p><strong>Question:</strong> {{ question.text }}</p>
+    <p><strong>Options:</strong></p>
+    <ul>
+        {% for option in question.options %}
+        <li>{{ option }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Correct Option:</strong> Option {{ question.correct_option }}</p>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('view_chapter', chapter_id=question.chapter_id) }}" class="btn btn-secondary">Back to Chapter</a>
+    </div>
+</div>
+{% endblock %}

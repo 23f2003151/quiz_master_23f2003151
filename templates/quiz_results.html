@@ -1,0 +1,16 @@
+{% extends 'user_base.html' %}
+
+{% block title %}
+    Quiz Results
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Quiz Results: {{ quiz.name }}</h2>
+    <p class="text-center">You answered {{ correct_answers }} out of {{ total_questions }} questions correctly.</p>
+    <p class="text-center">Your score: {{ (correct_answers / total_questions) * 100 }}%</p>
+    <div class="text-center mt-4">
+        <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

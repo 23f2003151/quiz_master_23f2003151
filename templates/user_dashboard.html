@@ -1,0 +1,46 @@
+{% extends 'user_base.html' %}
+
+{% block title %}
+    User Dashboard
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Upcoming Quizzes</h2>
+
+    <!-- Table for Upcoming Quizzes -->
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Quiz Name</th>
+                <th>Date</th>
+                <th>Duration (minutes)</th>
+                <th>Number of Questions</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if quizzes %}
+                {% for quiz in quizzes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ quiz.name }}</td>
+                    <td>{{ quiz.date }}</td>
+                    <td>{{ quiz.duration }}</td>
+                    <td>{{ quiz.question_count}}</td>
+                    <td>
+                        <a href="{{ url_for('attend_quiz', quiz_id=quiz.id) }}" class="btn btn-success btn-sm">Start</a> 
+                        <a href="{{ url_for('view_quiz', quiz_id=quiz.id) }}" class="btn btn-info btn-sm">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No upcoming quizzes available.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+    Add New Quiz
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Add New Quiz</h2>
+    <form method="POST" action="{{ url_for('add_quiz') }}" class="mt-4">
+        <!-- Quiz Name -->
+        <div class="mb-3">
+            <label for="quiz_name" class="form-label">Quiz Name</label>
+            <input type="text" class="form-control" id="quiz_name" name="quiz_name" placeholder="Enter quiz name" required>
+        </div>
+
+        <!-- Select Chapter -->
+        <div class="mb-3">
+            <label for="chapter_id" class="form-label">Select Chapter</label>
+            <select class="form-select" id="chapter_id" name="chapter_id" required>
+                {% for chapter in chapters %}
+                <option style="color: black;" value="{{ chapter[0] }}">{{ chapter[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Quiz Date -->
+        <div class="mb-3">
+            <label for="quiz_date" class="form-label">Quiz Date</label>
+            <input type="date" class="form-control" id="quiz_date" name="quiz_date" required>
+        </div>
+
+        <!-- Quiz Duration -->
+        <div class="mb-3">
+            <label for="quiz_duration" class="form-label">Quiz Duration (in minutes)</label>
+            <input type="number" class="form-control" id="quiz_duration" name="quiz_duration" placeholder="Enter duration in minutes" min="1" required>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('quiz_management') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-success">Create Quiz</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

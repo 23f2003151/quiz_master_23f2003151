@@ -1,0 +1,49 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Admin Dashboard</h2>
+
+    <!-- Subjects Table -->
+    {% for subject in subjects %}
+    <div class="card mt-4">
+        <div class="card-header bg-primary text-white">
+            <h3>{{ subject.name }}</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Chapter Name</th>
+                        <th>No. of Questions</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for chapter in subject.chapters %}
+                    <tr>
+                        <td>{{ chapter.name }}</td>
+                        <td>{{ chapter.question_count }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_chapter', chapter_id=chapter.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{{ url_for('delete_chapter', chapter_id=chapter.id) }}" class="btn btn-danger btn-sm">Delete</a>
+                            <a href="{{ url_for('view_chapter', chapter_id=chapter.id) }}" class="btn btn-info btn-sm">View More</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Add Subject Button -->
+    <div class="text-center mt-4">
+        <a href="{{ url_for('add_subject') }}" class="btn btn-primary">Add Subject</a>
+    </div>
+</div>
+{% endblock %}
