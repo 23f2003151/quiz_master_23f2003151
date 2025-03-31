@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Summary</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3366cc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #3366cc;
+            color: white;
+        }
+
+        .summary-section {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .summary-section div {
+            margin-bottom: 10px;
+        }
+
+        .chart-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>User Summary</h1>
+        <div class="summary-section">
+            <div><strong>Quizzes Attempted This Month:</strong> {{ summary.quizzes_attempted }}</div>
+        </div>
+        <h2>Highest Scores in Each Quiz</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz ID</th>
+                    <th>Highest Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz_id, score in summary.highest_scores.items() %}
+                <tr>
+                    <td>{{ quiz_id }}</td>
+                    <td>{{ score }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="chart-container">
+            <h2>Monthly Quiz Attempts</h2>
+            <canvas id="monthlyAttemptsChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Data for the bar chart
+        const monthlyAttempts = {{ summary.monthly_attempts | tojson }};
+        const months = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        // Bar chart configuration
+        const ctx = document.getElementById('monthlyAttemptsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Quizzes Attempted',
+                    data: monthlyAttempts,
+                    backgroundColor: '#4CAF50',
+                    borderColor: '#388E3C',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

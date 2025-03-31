@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit Quiz' if quiz else 'Add New Quiz' }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3366cc;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        input[type="date"], input[type="text"], textarea, select {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .save-button {
+            background-color: #3366cc;
+            color: white;
+        }
+
+        .save-button:hover {
+            background-color: #2851a3;
+        }
+
+        .cancel-button {
+            background-color: #ff6600;
+            color: white;
+        }
+
+        .cancel-button:hover {
+            background-color: #e65c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ 'Edit Quiz' if quiz else 'Add New Quiz' }}</h1>
+        <form action="{{ url_for('edit_quiz_in_chapter', quiz_id=quiz.id) if quiz else (url_for('add_quiz_to_chapter', chapter_id=chapter.id) if chapter else url_for('add_quiz')) }}" method="POST">
+            {% if not quiz %}
+            <label for="chapter_id">Chapter:</label>
+            <select id="chapter_id" name="chapter_id" required>
+                <option value="" disabled selected>Select a chapter</option>
+                {% for chapter in chapters %}
+                <option value="{{ chapter.id }}">{{ chapter.name }}</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+
+            <label for="date_of_quiz">Date:</label>
+            <input type="date" id="date_of_quiz" name="date_of_quiz" value="{{ quiz.date_of_quiz if quiz else '' }}" required>
+
+            <label for="time_duration">Duration (HH:MM):</label>
+            <input type="text" id="time_duration" name="time_duration" pattern="^([0-9]{1,2}):([0-5][0-9])$" placeholder="HH:MM" value="{{ quiz.time_duration if quiz else '' }}" required>
+            <small>Format: HH:MM (e.g., 02:30 for 2 hours 30 minutes)</small>
+
+            <label for="remarks">Remarks:</label>
+            <textarea id="remarks" name="remarks" placeholder="Enter remarks">{{ quiz.remarks if quiz else '' }}</textarea>
+
+            <div class="button-group">
+                <button type="submit" class="save-button">Save</button>
+                <button type="button" class="cancel-button" onclick="window.location.href='/quiz_management'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

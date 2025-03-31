@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3366cc;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quiz-header .question-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .quiz-header .timer {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF5722;
+        }
+
+        .question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .options label {
+            font-size: 18px;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .next-button {
+            background-color: #3366cc;
+            color: white;
+        }
+
+        .next-button:hover {
+            background-color: #2851a3;
+        }
+
+        .submit-button {
+            background-color: #FF5722;
+            color: white;
+        }
+
+        .submit-button:hover {
+            background-color: #E64A19;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Start the Quiz</h1>
+        <div class="quiz-header">
+            <div class="question-number">QNo. {{ current_question }}/{{ total_questions }}</div>
+            <div class="timer" id="timer">00:00</div>
+        </div>
+        <form id="quiz-form" action="/start_quiz/{{ quiz.id }}" method="POST">
+            {% for question in questions %}
+            <div class="question">
+                <p><strong>Q{{ loop.index }}:</strong> {{ question.question_statement }}</p>
+                <div class="options">
+                    <label><input type="radio" name="question_{{ question.id }}" value="1" required> {{ question.option1 }}</label>
+                    <label><input type="radio" name="question_{{ question.id }}" value="2"> {{ question.option2 }}</label>
+                    <label><input type="radio" name="question_{{ question.id }}" value="3"> {{ question.option3 }}</label>
+                    <label><input type="radio" name="question_{{ question.id }}" value="4"> {{ question.option4 }}</label>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="button-group">
+                <button type="submit" class="submit-button">Submit Quiz</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Timer Functionality
+        let timerDuration = {{ quiz_duration }} * 60; // Quiz duration in seconds
+        const timerElement = document.getElementById('timer');
+
+        function startTimer() {
+            const interval = setInterval(() => {
+                const minutes = Math.floor(timerDuration / 60);
+                const seconds = timerDuration % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                timerDuration--;
+
+                if (timerDuration < 0) {
+                    clearInterval(interval);
+                    alert('Time is up! Submitting your quiz.');
+                    document.getElementById('quiz-form').submit();
+                }
+            }, 1000);
+        }
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
+

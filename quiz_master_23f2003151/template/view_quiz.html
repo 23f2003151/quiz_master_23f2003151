@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3366cc;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .details div {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+        }
+
+        .details div span {
+            font-weight: bold;
+        }
+
+        .close-button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #3366cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .close-button:hover {
+            background-color: #2851a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>View Quiz</h1>
+        <div class="details">
+            <div><span>ID:</span> {{ quiz.id }}</div>
+            <div><span>Subject:</span> {{ quiz.subject }}</div>
+            <div><span>Chapter:</span> {{ quiz.chapter }}</div>
+            <div><span>Number of Questions:</span> {{ quiz.num_questions }}</div>
+            <div><span>Scheduled Date:</span> {{ quiz.date }}</div>
+            <div><span>Duration (hh:mm):</span> {{ quiz.duration }}</div>
+            <div><span>Remarks:</span> {{ quiz.remarks }}</div>
+        </div>
+        <a href="/user_dashboard" class="close-button">Close</a>
+    </div>
+</body>
+</html>

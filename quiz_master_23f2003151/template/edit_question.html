@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Question</title>
+</head>
+<body>
+    <h1>Edit Question</h1>
+    <form method="POST">
+        <label for="question_statement">Question Statement:</label><br>
+        <textarea id="question_statement" name="question_statement" rows="4" cols="50">{{ question.question_statement }}</textarea><br><br>
+
+        <label for="option1">Option 1:</label><br>
+        <input type="text" id="option1" name="option1" value="{{ question.option1 }}"><br><br>
+
+        <label for="option2">Option 2:</label><br>
+        <input type="text" id="option2" name="option2" value="{{ question.option2 }}"><br><br>
+
+        <label for="option3">Option 3:</label><br>
+        <input type="text" id="option3" name="option3" value="{{ question.option3 }}"><br><br>
+
+        <label for="option4">Option 4:</label><br>
+        <input type="text" id="option4" name="option4" value="{{ question.option4 }}"><br><br>
+
+        <label for="correct_option">Correct Option (1-4):</label><br>
+        <input type="number" id="correct_option" name="correct_option" value="{{ question.correct_option }}" min="1" max="4"><br><br>
+
+        <button type="submit">Save Changes</button>
+        <a href="{{ url_for('quiz_details', quiz_id=question.quiz_id) }}">Cancel</a>
+    </form>
+</body>
+</html>

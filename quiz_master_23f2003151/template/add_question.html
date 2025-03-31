@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Question</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3366cc;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea, select {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .save-button {
+            background-color: #3366cc;
+            color: white;
+        }
+
+        .save-button:hover {
+            background-color: #2851a3;
+        }
+
+        .close-button {
+            background-color: #ff6600;
+            color: white;
+        }
+
+        .close-button:hover {
+            background-color: #e65c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>New Question</h1>
+        <form action="/add_question" method="POST">
+            <label for="quiz_id">Select Quiz:</label>
+            <select id="quiz_id" name="quiz_id" required>
+                <option value="" disabled selected>Select a quiz</option>
+                {% for quiz in quizzes %}
+                <option value="{{ quiz.id }}">{{ quiz.id }} - {{ quiz.remarks }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="question_statement">Question Statement:</label>
+            <textarea id="question_statement" name="question_statement" placeholder="Enter question statement" required></textarea>
+
+            <h3>Single Option Correct</h3>
+            <label for="option1">Option 1:</label>
+            <input type="text" id="option1" name="option1" placeholder="Enter option 1" required>
+
+            <label for="option2">Option 2:</label>
+            <input type="text" id="option2" name="option2" placeholder="Enter option 2" required>
+
+            <label for="option3">Option 3:</label>
+            <input type="text" id="option3" name="option3" placeholder="Enter option 3" required>
+
+            <label for="option4">Option 4:</label>
+            <input type="text" id="option4" name="option4" placeholder="Enter option 4" required>
+
+            <label for="correct_option">Correct Option:</label>
+            <input type="text" id="correct_option" name="correct_option" placeholder="Enter correct option (e.g., 1, 2, 3, or 4)" required>
+
+            <div class="button-group">
+                <button type="submit" class="save-button">Save and Next</button>
+                <button type="button" class="close-button" onclick="window.location.href='/quiz_management'">Close</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

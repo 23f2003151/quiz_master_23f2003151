@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Admin Dashboard</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #3366cc;
+            color: white;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input[type="search"] {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .search-box button {
+            margin-left: 5px;
+            padding: 5px 10px;
+            background-color: #ff6600;
+            color: white;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background-color: #e65c00;
+        }
+
+        /* Welcome Message */
+        .welcome-message {
+            font-size: 18px;
+        }
+
+        /* Container */
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 15px;
+            border: 2px solid black;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        h1 {
+            color: #3366cc; /* Blue */
+        }
+
+        h2 {
+            color: #ff6600; /* Orange */
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .add-button {
+            display: inline-block;
+            margin-top: 10px; /* Corrected value */
+            padding: 10px 15px;
+            background-color: #3366cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-button:hover {
+            background-color: #2851a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="welcome-message">Welcome Admin</div>
+        <div class="nav-links">
+            <a href="/admin_dashboard">Dashboard</a> |
+            <a href="/quiz_management">Quiz</a> |
+            <a href="/admin_summary">Summary</a> |
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <h2>Manage Quizzes</h2>
+
+        <div class="search-box">
+            <form action="/search" method="POST">
+                <input type="search" name="query" placeholder="Search by Quiz ID, Subject, Chapter, or Question" required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h3>Subjects</h3>
+            <ul>
+                {% for subject in subjects %}
+                <li>
+                    {{ subject.name }}
+                    <a href="/edit_subject/{{ subject.id }}">Edit</a> |
+                    <a href="/delete_subject/{{ subject.id }}">Delete</a>
+                </li>
+                {% endfor %}
+            </ul>
+            <a href="/add_subject" class="add-button">Add New Subject</a>
+        </div>
+
+        <div class="section">
+            <h3>Chapters</h3>
+            <ul>
+                {% for chapter in chapters %}
+                <li>
+                    {{ chapter.name }} (Subject ID: {{ chapter.subject_id }})
+                    <a href="/edit_chapter/{{ chapter.id }}">Edit</a> |
+                    <a href="/delete_chapter/{{ chapter.id }}">Delete</a>
+                </li>
+                {% endfor %}
+            </ul>
+            <a href="/add_chapter" class="add-button">Add New Chapter</a>
+        </div>
+    </div>
+</body>
+</html>
